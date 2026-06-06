@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student marks prediction result with AI-powered analysis.">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-badge">Prediction Complete</div>
+            <h1>Result</h1>
+            <p>Here is the AI-predicted performance for this student</p>
+        </div>
+
+        <!-- Result Card -->
+        <div class="card">
+            <!-- Score Display -->
+            <div class="result-score">
+                <div class="score-circle" style="border-color: {{ color }}40;">
+                    <span class="score-number" style="color: {{ color }}">{{ prediction }}</span>
+                    <span class="score-label">out of 100</span>
+                </div>
+                <div class="grade-badge" style="background: {{ color }}15; color: {{ color }}; border: 1px solid {{ color }}30;">
+                    Grade: {{ grade }}
+                </div>
+                <p class="feedback-text">{{ feedback }}</p>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <!-- Input Summary -->
+            <div class="section-label">Input Summary</div>
+            <div class="input-summary">
+                {% for label, value in input_data.items() %}
+                <div class="summary-item">
+                    <span class="label">{{ label }}</span>
+                    <span class="value">{{ value }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if metrics %}
+            <div class="section-divider"></div>
+
+            <!-- Model Metrics -->
+            <div class="section-label">Model Accuracy</div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">{{ "%.1f"|format(metrics.r2_score * 100) }}%</div>
+                    <div class="metric-label">R2 Score</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">{{ "%.2f"|format(metrics.mae) }}</div>
+                    <div class="metric-label">Avg Error</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">{{ metrics.train_size }}</div>
+                    <div class="metric-label">Training Data</div>
+                </div>
+            </div>
+
+            {% if metrics.feature_importance %}
+            <div class="section-divider"></div>
+
+            <!-- Feature Importance Chart -->
+            <div class="section-label">Feature Importance</div>
+            <div class="chart-container">
+                <canvas id="featureChart" height="250"
+                    data-labels='{{ metrics.feature_importance.keys()|list|tojson }}'
+                    data-values='{{ metrics.feature_importance.values()|list|tojson }}'></canvas>
+            </div>
+            {% endif %}
+            {% endif %}
+
+            <!-- Back Button -->
+            <a href="/" class="btn-back">
+                &larr; Predict Again
+            </a>
+        </div>
+
+        <div class="footer-note">Powered by scikit-learn &middot; Linear Regression Model</div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

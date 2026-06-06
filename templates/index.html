@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered Student Marks Prediction System. Predict exam performance based on study habits, attendance, and more.">
+    <title>Student Marks Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-badge">AI-Powered Prediction</div>
+            <h1>Student Marks Predictor</h1>
+            <p>Enter student details to predict their exam performance</p>
+        </div>
+
+        <!-- Prediction Form Card -->
+        <div class="card">
+            <div class="card-title">Student Details</div>
+
+            {% if error %}
+            <div class="error-msg">{{ error }}</div>
+            {% endif %}
+
+            <form id="predictionForm" action="/predict" method="POST">
+
+                <!-- Hours Studied -->
+                <div class="form-group">
+                    <label for="hours_studied">
+                        Hours Studied (per day)
+                        <span class="value-display" id="hours_studied_value">5</span>
+                    </label>
+                    <input type="range" id="hours_studied" name="hours_studied"
+                           min="1" max="9" step="0.5" value="5">
+                </div>
+
+                <!-- Attendance -->
+                <div class="form-group">
+                    <label for="attendance">
+                        Attendance (%)
+                        <span class="value-display" id="attendance_value">75</span>
+                    </label>
+                    <input type="range" id="attendance" name="attendance"
+                           min="40" max="100" step="1" value="75">
+                </div>
+
+                <!-- Previous Scores -->
+                <div class="form-group">
+                    <label for="previous_scores">
+                        Previous Exam Scores
+                        <span class="value-display" id="previous_scores_value">65</span>
+                    </label>
+                    <input type="range" id="previous_scores" name="previous_scores"
+                           min="30" max="100" step="1" value="65">
+                </div>
+
+                <!-- Sleep Hours -->
+                <div class="form-group">
+                    <label for="sleep_hours">
+                        Sleep Hours (per night)
+                        <span class="value-display" id="sleep_hours_value">7</span>
+                    </label>
+                    <input type="range" id="sleep_hours" name="sleep_hours"
+                           min="4" max="9" step="0.5" value="7">
+                </div>
+
+                <!-- Practice Papers -->
+                <div class="form-group">
+                    <label for="practice_papers">Practice Papers Solved</label>
+                    <input type="number" id="practice_papers" name="practice_papers"
+                           min="0" max="10" value="5" placeholder="Enter number (0-10)">
+                    <div class="form-hint">Number of practice papers completed (0-10)</div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn-predict" id="predictBtn">
+                    Predict Marks
+                </button>
+            </form>
+        </div>
+
+        <div class="footer-note">Powered by scikit-learn &middot; Linear Regression Model</div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
